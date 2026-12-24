@@ -1,0 +1,63 @@
+[project]
+name = "clinic-booking-api"
+version = "0.1.0"
+description = "Clinic appointment booking REST API built with Django and Django REST Framework."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.4",
+    "django-filter>=26.2",
+    "djangorestframework>=3.18.3",
+    "djangorestframework-simplejwt>=5.5.1",
+    "drf-spectacular>=0.30.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.3",
+    "djangorestframework-stubs>=3.18.2",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+exclude = ["**/migrations/*"]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "DJ", "RUF", "PT", "C4"]
+# Django and DRF declare options as mutable class attributes by design.
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+exclude = ["\\.venv/", "/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = ["django_filters.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+addopts = "--strict-markers"
